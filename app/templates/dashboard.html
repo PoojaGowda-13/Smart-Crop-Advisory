@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page">
+  <div class="dashboard-header card">
+    <div>
+      <h1 data-i18n="dashboard_title">Analytics Dashboard</h1>
+      {% if current_user %}
+      <p class="profile-meta">
+        <span class="user-avatar">{{ current_user.name[0]|upper }}</span>
+        <strong>{{ current_user.name }}</strong> · {{ current_user.email }}
+        {% if current_user.auth_provider == 'google' %}<span class="badge-google">Google</span>{% endif %}
+      </p>
+      {% endif %}
+    </div>
+    {% if current_user %}
+    <a href="{{ url_for('main.logout') }}" class="btn secondary" data-i18n="nav_logout">Logout</a>
+    {% endif %}
+  </div>
+  <div id="stat-cards" class="grid-four"></div>
+  <div class="grid-two">
+    <div class="card"><canvas id="cropChart"></canvas></div>
+    <div class="card"><canvas id="diseaseChart"></canvas></div>
+    <div class="card"><canvas id="timeChart"></canvas></div>
+    <div class="card"><canvas id="healthChart"></canvas></div>
+  </div>
+  <div class="card"><table id="recent-table"><thead></thead><tbody></tbody></table></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

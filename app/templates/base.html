@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Smart Crop Advisory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<nav class="navbar"><a class="brand" href="/"><span>🌱</span> <strong>SmartCrop AI</strong></a>
+<button class="menu-toggle" aria-label="Menu">☰</button>
+<div class="nav-links">
+  <a href="/" data-i18n="nav_home"></a><a href="/crop" data-i18n="nav_crop"></a><a href="/disease" data-i18n="nav_disease"></a><a href="/diseases" data-i18n="nav_library"></a><a href="/dashboard" data-i18n="nav_dashboard"></a><a href="/history" data-i18n="nav_history"></a><a href="/about" data-i18n="nav_about"></a>
+  {% if current_user %}
+    <span class="user-pill" title="{{ current_user.email }}"><span class="user-avatar">{{ current_user.name[0]|upper }}</span>{{ current_user.name }}</span>
+    <a href="/logout" class="nav-logout" data-i18n="nav_logout"></a>
+  {% else %}
+    <a href="/login" data-i18n="nav_login"></a>
+    <a href="/register" class="nav-signup" data-i18n="nav_register"></a>
+  {% endif %}
+</div>
+<div class="lang-toggle"><button data-lang="en">English</button><button data-lang="kn">ಕನ್ನಡ</button></div>
+</nav>
+<main>{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-wrap">{% for category,message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}{% block content %}{% endblock %}</main>
+<footer><p data-i18n="disclaimer"></p></footer>
+<div id="toast" class="toast hidden"></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body></html>

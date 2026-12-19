@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page">
+  <h1 data-i18n="disease_title">Plant Disease Detection</h1>
+  <div class="grid-two">
+    <div class="card">
+      <div class="input-mode-bar">
+        <button id="camera-button" class="btn secondary" type="button">📷 <span data-i18n="open_camera">Open Camera</span></button>
+        <label class="btn secondary file-pick-btn" for="disease-file">🖼️ <span data-i18n="choose_gallery">Upload from Gallery</span></label>
+      </div>
+
+      <div id="camera-panel" class="camera-panel hidden">
+        <video id="camera-video" autoplay playsinline muted></video>
+        <canvas id="camera-canvas" class="hidden"></canvas>
+        <p id="camera-error" class="form-error hidden"></p>
+        <div class="camera-controls">
+          <button id="capture-btn" class="btn primary" type="button" data-i18n="capture_image">Capture Image</button>
+          <button id="switch-camera-btn" class="btn secondary" type="button" data-i18n="switch_camera">Switch Camera</button>
+          <button id="retake-btn" class="btn secondary hidden" type="button" data-i18n="retake_image">Retake</button>
+          <button id="use-photo-btn" class="btn primary hidden" type="button" data-i18n="use_this_image">Use This Image</button>
+          <button id="close-camera-btn" class="btn secondary" type="button" data-i18n="close_camera">Close</button>
+        </div>
+      </div>
+
+      <div id="dropzone" class="dropzone">
+        <p data-i18n="disease_upload">Drag and drop or choose an image</p>
+        <input id="disease-file" type="file" accept="image/jpeg,image/png">
+        <img id="preview" alt="Leaf preview">
+      </div>
+    </div>
+
+    <div class="card">
+      <button id="disease-submit" class="btn primary full-width" type="button" data-i18n="disease_submit">Analyze Leaf</button>
+      <div id="disease-loading" class="loading hidden" data-i18n="loading">Please wait…</div>
+      <div id="disease-result" class="disease-result"></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/disease.js') }}"></script>{% endblock %}

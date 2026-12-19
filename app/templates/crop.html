@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page">
+  <h1 data-i18n="crop_title">Crop Recommendation</h1>
+
+  <div class="grid-two">
+    <!-- Left column: Location + Soil Image + Soil Report -->
+    <div class="crop-assist-col">
+      <!-- Feature 1: Automatic Location Detection -->
+      <div class="card">
+        <h2 data-i18n="region_weather_title">1. Region &amp; Weather Data</h2>
+        <div class="input-mode-bar">
+          <button id="detect-location-btn" class="btn primary" type="button">📍 <span data-i18n="detect_location">Detect My Location</span></button>
+          <button id="refresh-soil-btn" class="btn secondary" type="button">🔄 <span data-i18n="refresh_soil_data">Refresh Soil Data</span></button>
+        </div>
+        <div class="manual-loc-row">
+          <input id="manual-location-input" type="text" placeholder="e.g. Tumakuru, Karnataka" data-i18n-placeholder="manual_location_placeholder">
+          <button id="search-location-btn" class="btn secondary" type="button" data-i18n="search_location">Search Location</button>
+        </div>
+        <div id="location-status" class="alert hidden"></div>
+        <div id="soil-health-status" class="alert hidden"></div>
+        <div id="location-summary" class="info-grid hidden"></div>
+      </div>
+
+      <!-- Feature 2: Soil Image Analysis -->
+      <div class="card">
+        <h2 data-i18n="soil_image_title">2. Soil Image Analysis</h2>
+        <div class="input-mode-bar">
+          <button id="soil-camera-btn" class="btn secondary" type="button">📷 <span data-i18n="take_soil_photo">Take Soil Photo</span></button>
+          <label class="btn secondary file-pick-btn" for="soil-file-input">🖼️ <span data-i18n="upload_soil_image">Upload Soil Image</span></label>
+          <input id="soil-file-input" type="file" accept="image/jpeg,image/png" class="hidden">
+        </div>
+
+        <div id="soil-camera-panel" class="camera-panel hidden">
+          <video id="soil-video" autoplay playsinline muted></video>
+          <canvas id="soil-canvas" class="hidden"></canvas>
+          <p id="soil-camera-error" class="form-error hidden"></p>
+          <div class="camera-controls">
+            <button id="soil-capture-btn" class="btn primary" type="button" data-i18n="capture_image">Capture Image</button>
+            <button id="soil-switch-btn" class="btn secondary" type="button" data-i18n="switch_camera">Switch Camera</button>
+            <button id="soil-retake-btn" class="btn secondary hidden" type="button" data-i18n="retake_image">Retake</button>
+            <button id="soil-use-btn" class="btn primary hidden" type="button" data-i18n="use_this_image">Use This Image</button>
+            <button id="soil-close-btn" class="btn secondary" type="button" data-i18n="close_camera">Close</button>
+          </div>
+        </div>
+
+        <img id="soil-preview" class="soil-preview hidden" alt="Soil preview">
+        <div id="soil-vision-loading" class="loading hidden" data-i18n="loading">Please wait…</div>
+        <div id="soil-vision-result"></div>
+      </div>
+    </div>
+
+    <!-- Right column: Soil Test Data + Form + Top 3 Recommendations -->
+    <div>
+      <div class="card">
+        <h2 data-i18n="soil_test_title">3. Soil Test Data &amp; Parameters</h2>
+        <div class="report-upload-box">
+          <label class="btn secondary file-pick-btn" for="soil-report-input">📄 <span data-i18n="upload_soil_report">Upload Soil Test Report (TXT/CSV/JSON/PDF)</span></label>
+          <input id="soil-report-input" type="file" accept=".txt,.csv,.json,.pdf" class="hidden">
+          <div id="report-status" class="alert hidden"></div>
+        </div>
+
+        <form id="crop-form" class="form-grid" novalidate>
+          <label>
+            <span class="field-head">N (kg/ha) <span class="source-badge missing" data-badge="N">Missing</span></span>
+            <input name="N" type="number" step="0.01" placeholder="0 - 140">
+          </label>
+          <label>
+            <span class="field-head">P (kg/ha) <span class="source-badge missing" data-badge="P">Missing</span></span>
+            <input name="P" type="number" step="0.01" placeholder="5 - 145">
+          </label>
+          <label>
+            <span class="field-head">K (kg/ha) <span class="source-badge missing" data-badge="K">Missing</span></span>
+            <input name="K" type="number" step="0.01" placeholder="5 - 205">
+          </label>
+          <label>
+            <span class="field-head">pH <span class="source-badge missing" data-badge="ph">Missing</span></span>
+            <input name="ph" type="number" step="0.01" placeholder="3.5 - 9.9">
+          </label>
+          <label>
+            <span class="field-head"><span data-i18n="field_temperature">Temperature (°C)</span> <span class="source-badge missing" data-badge="temperature">Missing</span></span>
+            <input name="temperature" type="number" step="0.01" placeholder="8.8 - 43.6">
+          </label>
+          <label>
+            <span class="field-head"><span data-i18n="field_humidity">Humidity (%)</span> <span class="source-badge missing" data-badge="humidity">Missing</span></span>
+            <input name="humidity" type="number" step="0.01" placeholder="14.3 - 99.9">
+          </label>
+          <label>
+            <span class="field-head"><span data-i18n="field_rainfall">Rainfall (mm)</span> <span class="source-badge missing" data-badge="rainfall">Missing</span></span>
+            <input name="rainfall" type="number" step="0.01" placeholder="20.2 - 298.5">
+          </label>
+          <div class="form-submit-wrap">
+            <button class="btn primary full-width" type="submit" data-i18n="crop_submit">Get Recommendations</button>
+          </div>
+        </form>
+        <div id="crop-form-error" class="alert error hidden"></div>
+      </div>
+
+      <div id="crop-result" class="card">
+        <h2 data-i18n="crop_result">Top Crop Recommendations</h2>
+        <div id="crop-list"></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/crop.js') }}"></script>{% endblock %}
